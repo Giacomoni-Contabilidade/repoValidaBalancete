@@ -20,9 +20,12 @@ async def extract_text(file: UploadFile = File(...)):
 
     lines = []
     for page in pdf.pages:
-        text = page.extract_text()
+        text = page.extract_text(layout=True)
         if text:
-            lines.extend(text.split("\n"))
+            for line in text.split("\n"):
+                stripped = line.strip()
+                if stripped:
+                    lines.append(stripped)
 
     pdf.close()
     return {"lines": lines}
